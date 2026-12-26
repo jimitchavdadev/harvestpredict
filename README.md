@@ -142,3 +142,7 @@ bash scripts/check_line_limit.sh
 ## Contributing
 
 Create a feature branch from `dev`, keep all files under 200 lines (`bash scripts/check_line_limit.sh`), and ensure Pytest, `npm run build`, and Playwright E2E pass.
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE).
