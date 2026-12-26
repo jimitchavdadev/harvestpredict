@@ -1,16 +1,8 @@
-# HarvestPredict — Agricultural Yield Forecasting
+# HarvestPredict (`A06`) — Agricultural Yield Forecasting
 
-HarvestPredict (`A06`) forecasts crop yield with P10/P50/P90 uncertainty bands using XGBoost quantile regressors trained on NDVI, rainfall, growing degree days (GDD), and soil organic matter.
+Full-stack yield forecasting platform pairing a FastAPI + XGBoost quantile regression (`P10`, `P50`, `P90`) API and SQLite persistence with a React 19 + TypeScript + Vite dashboard.
 
-## Quick Start
-
-1. Backend (`http://127.0.0.1:14406`):
-   ```bash
-   python3 -m venv /tmp/harvestpredict-venv
-   /tmp/harvestpredict-venv/bin/pip install -r backend/requirements.txt
-   cd backend && /tmp/harvestpredict-venv/bin/uvicorn app:app --host 127.0.0.1 --port 14406
-   ```
-2. Frontend (`http://127.0.0.1:13406`):
-   ```bash
-   cd frontend && npm install && npm run build && npm run preview
-   ```
+## Capabilities
+- **Quantile Yield Forecasting**: Three `XGBRegressor` models with `objective="reg:quantileerror"` (`quantile_alpha=0.1`, `0.5`, `0.9`) incorporating crop encoding (`Wheat`, `Corn`, `Rice`, `Soybean`, `Barley`), NDVI, rainfall, GDD, and soil organic matter.
+- **SQLite Persistence**: `GET /api/v1/forecasts`, `POST /api/v1/forecast`, and `DELETE /api/v1/forecasts/{id}` backed by `storage.py` (`HARVESTPREDICT_DB_PATH`).
+- **Accessible Responsive UI**: Labeled scenario form, KPI summary cards, persisted comparison table with deletion, inline error alerts, and mobile/tablet responsiveness.
