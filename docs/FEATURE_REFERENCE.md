@@ -1,11 +1,7 @@
-# Feature Reference — HarvestPredict: Agricultural Yield Forecasting (A06)
+# Feature Reference — HarvestPredict
 
-**Verification Status:** `IMPLEMENTED AND VERIFIED`
-
-| Component | Count / Status | Reference |
-|---|---|---|
-| Backend Endpoints | 2 detected | `API_AND_INTEGRATIONS.md` |
-| Data Models / Tables | 0 detected | `DATABASE_AND_DATA_MODEL.md` |
-| Frontend Entry / Screens | 1 detected | `FRONTEND_AND_USER_EXPERIENCE.md` |
-| Automated Test Files | 2 detected | `TESTING_AND_QUALITY.md` |
-| Overall Status | `COMPLETED` | `PROJECT_OVERVIEW.md` |
+Verified features:
+- `GET /api/v1/health`
+- `POST /api/v1/forecast` (P10/P50/P90 `reg:quantileerror` + crop encoding + SQLite persistence)
+- `GET /api/v1/forecasts` & `DELETE /api/v1/forecasts/{id}`
+- React 19 accessible UI with scenario comparison, error alerts, and responsive grid.

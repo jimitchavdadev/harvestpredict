@@ -1,0 +1,9 @@
+# Feature Verification Matrix — HarvestPredict
+
+| Feature | Requirement | UI | Backend | Database | Tests | Verification | Result | Evidence | Remediation |
+|---|---|---|---|---|---|---|---|---|---|
+| Health endpoint | Return service status & supported crops | N/A | `GET /api/v1/health` | None | `test_app.py` | `pytest` + `curl` | Pass | 200 OK JSON | Added `supported_crops` |
+| Quantile yield forecast (`P10`/`P50`/`P90`) | Compute crop-aware P10/P50/P90 quantiles (`reg:quantileerror`) & total tonnes | `src/App.tsx` form & KPI cards | `POST /api/v1/forecast` (`app.py`) | SQLite `forecasts` (`storage.py`) | `test_app.py`, `harvestpredict.spec.ts` | `pytest` + Playwright E2E | Pass | `Corn` > `Wheat`; `P10 < P50 < P90`; 201 persisted | Added `quantile_alpha=0.5`, crop encoding, SQLite insert |
+| Scenario comparison & persistence | Persist forecasts across reloads and allow deletion | `src/App.tsx` table + Delete button | `GET /api/v1/forecasts`, `DELETE /api/v1/forecasts/{id}` | SQLite `forecasts` | `test_app.py`, `harvestpredict.spec.ts` | `pytest` + Playwright `page.reload()` | Pass | Persists across reload; deletes cleanly; 404 on missing ID | Implemented `storage.py` + UI table/delete |
+| Input validation & error display | Reject invalid crops/bounds (`422`) and surface alert in UI | `role="alert"` banner | `ForecastRequest` Pydantic validators | Not persisted | `test_app.py`, `harvestpredict.spec.ts` | `pytest` + Playwright invalid NDVI `1.5` | Pass | `422` rendered in `[role="alert"]` | Added bounds, `validate_crop`, `parseErrorDetail` |
+| Responsive layout | Clean rendering at desktop, tablet (768px), mobile (375px) | `src/styles.css` | N/A | N/A | `harvestpredict.spec.ts` | Playwright viewport checks | Pass | `scrollWidth <= innerWidth` at 768px & 375px | Added responsive CSS grid + table scroll wrapper |
